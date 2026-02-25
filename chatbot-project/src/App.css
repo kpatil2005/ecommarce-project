@@ -1,0 +1,32 @@
+.app-container {
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+
+}
+
+.nomessage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* make this take the same flexible space as the messages container
+     so the input stays in the same place when there are no messages */
+  flex: 1 1 auto;
+  margin-top: 20px;
+  padding: 16px;
+  color: #6b7280;
+  background: transparent;
+  font-size: 14px;
+  font-style: italic;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.loading-spinner {
+  height: 40px;
+  margin: -15px;
+}

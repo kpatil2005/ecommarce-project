@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>React Basics</title>
+</head>
+
+<body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+        function LoginForm() {
+            return (
+                <div>
+                    <p>Hello!Walcome to my website  </p>
+                    <div><input placeholder="enter your name"></input></div>
+                    <div><input type="password" placeholder="password"></input></div>
+                    <button>login</button>
+                    <button>Sign Up</button>
+                </div>
+            );
+        }
+
+        function App() {
+            return (<LoginForm />)
+        }
+        const container = document.querySelector('.js-container');
+        ReactDOM.createRoot(container).render(<App />);
+    </script>
+</body>
+
+</html>

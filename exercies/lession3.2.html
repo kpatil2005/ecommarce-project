@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>React Basics</title>
+</head>
+
+<body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+        function Text() {
+            const [add, setadd] = React.useState('')
+
+            function insurt(event) {
+                setadd(event.target.value);
+            }
+            function reset(){
+                
+                setadd('')
+            }
+
+            function exp(){
+                setadd('kalpesh')
+            }
+            return (
+                <>
+                    <input placeholder="enter text" value={add} onChange={insurt} />
+                    <button onClick={reset}>Reset</button>
+                    <button onClick={exp}>Example</button>
+                    <p>hello {add}</p>
+                </>
+            )
+        }
+
+        function App() {
+            return (
+                <>
+                    <Text />
+                </>
+            )
+        }
+        const container = document.querySelector('.js-container');
+        ReactDOM.createRoot(container).render(
+            <App />
+        );
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>React Basics</title>
+    <style>
+.btn1{
+    background-color:rgb(25,135,84);
+    color:white;
+    padding:12px 20px;
+    font-size: 20px;
+    border-radius: 10px;
+    border:none;
+}
+.btn2{
+    background-color:rgb(220,53,69);
+    color:white;
+    padding:12px 20px;
+    font-size: 20px;
+    border-radius: 10px;
+    border:none;
+}
+    </style>
+</head>
+
+<body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+        function Btn() {
+            const [ isButtonOn , setIsButtonOn]= React.useState(false);
+            function done() {
+               setIsButtonOn(!isButtonOn)
+
+            }
+            return (
+                <>
+                    <button className={isButtonOn===false ? 'btn2' : 'btn1' } onClick={done}>
+                        {isButtonOn ? "ON" : "OFF"} 
+                    </button>
+                    
+                </>
+            )
+        }
+
+
+        function App() {
+            return (
+                <>
+                    <Btn />
+                </>
+            )
+
+        }
+        const container = document.querySelector('.js-container');
+        ReactDOM.createRoot(container).render(<App />);
+    </script>
+</body>
+
+</html>

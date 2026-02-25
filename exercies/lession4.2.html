@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>React Basics</title>
+    <style>
+        .heading {
+
+            font-family: arial;
+            font-weight: 500;
+            font-size: 30px;
+        }
+
+        .input-field {
+            padding: 10px;
+            font-size: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .password-field {
+            padding: 10px;
+            font-size: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .login-btn {
+            background-color: rgb(0, 123, 255);
+            padding: 10px 15px;
+            border-radius: 5px;
+            border: none;
+            color: white;
+            margin-right: 5px;
+        }
+
+        .sign-btn {
+            background-color: rgb(0, 123, 255);
+            padding: 10px 15px;
+            border-radius: 5px;
+            border: none;
+            color: white;
+        }
+        .show-btn{
+            background-color: rgb(108, 117, 125);
+            padding: 10px 15px;
+            border-radius: 5px;
+            border: none;
+            color: white;
+            margin-left: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+        function LoginForm() {
+            const[showpassword , setShowPassword] = React.useState(true);
+            function change(){
+                setShowPassword(!showpassword)
+            }
+            return (
+                <div>
+                    <p className='heading'>Hello, Walcome to my website  </p>
+                    <div  ><input className='input-field' placeholder="Email"></input></div>
+                    <div>
+                        <input
+                            className='password-field'
+                            type={showpassword===true ? 'text' : 'password'}
+                            placeholder="password">
+                        </input>
+                        <button onClick={ change} className='show-btn' >Show</button>
+                    </div>
+                    <button className='login-btn'>login</button>
+                    <button className='sign-btn'>Sign Up</button>
+                </div>
+            );
+        }
+
+        function App() {
+            return (<LoginForm />)
+        }
+        const container = document.querySelector('.js-container');
+        ReactDOM.createRoot(container).render(<App />);
+    </script>
+</body>
+
+</html>

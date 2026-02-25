@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>React Basics</title>
+</head>
+
+<body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+
+
+        function ProductDetails({ name, price, discountPrice,imageSrc }) {
+
+
+            return (
+                <div>
+
+                    <p> {name}</p>
+                    {imageSrc && <img src={imageSrc} alt={name} />}
+
+                    {!discountPrice && <p>Price: ${price}</p>  }
+                    {discountPrice && <del><p>Price: ${price}</p></del>  }
+                    {discountPrice && (<p> Discount Price: ${discountPrice}</p>)}
+                    <button>Add to Cart</button>
+
+                </div>
+            );
+        }
+        function App() {
+            return (
+                <>
+                    <ProductDetails name="Tennis balls" price="6.00"  imageSrc="../react-basics/assets/tennis-balls.png"/>
+                    <ProductDetails name="Cotton socks" price="10.90" discountPrice="5.45" imageSrc="../react-basics/assets/cotton-socks.png"/>
+                    <ProductDetails name="Plain T-Shirt" price="7.99"imageSrc="../react-basics/assets/plain-t-shirt.png" />
+                </>
+            )
+        }
+
+
+        const container = document.querySelector('.js-container');
+        ReactDOM.createRoot(container).render(
+            <App />
+        );
+    </script>
+</body>
+
+</html>
