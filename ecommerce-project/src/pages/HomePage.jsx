@@ -5,9 +5,9 @@ import { Header } from '../components/Header';
 
 
 
-export function HomePage() {
+export function HomePage({cart}) {
     const [products , setProducts ] = useState([]);
-    const [ cart , setCart ] = useState([]);
+    
      
 
     useEffect(() => {
@@ -15,10 +15,7 @@ export function HomePage() {
             .then((responce) => {
                 setProducts(responce.data);
             })
-        axios.get('/api/cart-items')
-            .then((responce) => {
-                setCart(responce.data);
-            })
+       
     },[]);
 
     return (
