@@ -11,7 +11,7 @@ import { Notfound } from './pages/Notfound'
 function App() {
   const [cart, setCart] = useState([]);
   useEffect(() => {
-    axios.get('/api/cart-items')
+    axios.get('/api/cart-items?expand=product')
       .then((responce) => {
         setCart(responce.data);
       })
