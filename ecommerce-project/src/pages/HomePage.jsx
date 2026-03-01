@@ -13,8 +13,8 @@ export function HomePage({cart}) {
 
     useEffect(() => {
         axios.get('/api/products')
-            .then((responce) => {
-                setProducts(responce.data);
+            .then((response) => {
+                setProducts(response.data);
             })
        
     },[]);
