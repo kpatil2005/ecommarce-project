@@ -11,18 +11,20 @@ import { Notfound } from './pages/Notfound'
 function App() {
   const [cart, setCart] = useState([]);
   useEffect(() => {
-    axios.get('/api/cart-items?expand=product')
-      .then((response) => {
-        setCart(response.data);
-      })
+    const fatchAppData = async () => {
+      const response = await axios.get('/api/cart-items?expand=product')
+      setCart(response.data);
+    };
+
+    fatchAppData();
   }, [])
 
   return (
 
     <Routes>
-      <Route index element={<HomePage  cart ={cart} />} />
+      <Route index element={<HomePage cart={cart} />} />
       <Route path='checkout' element={<CheckoutPage cart={cart} />} />
-      <Route path='orders' element={<OrdersPage cart={cart}/>} />
+      <Route path='orders' element={<OrdersPage cart={cart} />} />
       <Route path='tracking' element={<TrackingPage />} />
       <Route path='*' element={<Notfound />} />
     </Routes>
