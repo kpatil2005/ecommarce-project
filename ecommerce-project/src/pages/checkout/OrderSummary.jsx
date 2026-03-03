@@ -1,9 +1,9 @@
 import React from 'react'
 import { DeliveryOptions } from './DeliveryOptions';
-import { CartItemDetails } from '../checkout/CartItemDetails';
-import { DeliveryDate } from './DeliveryDate';
+import { CartItemDetails } from './CartItemDetails';
+import { DeliveryDate } from '../orders/DeliveryDate';
 
-export function OrderSummary({ cart = [], deliveryOptions = [] }) {
+export function OrderSummary({ cart = [], deliveryOptions = [] , loadCart  }) {
     return (
         <div className="order-summary">
             {deliveryOptions.length > 0 && cart.length > 0 && cart.map((cartItem) => {
@@ -20,7 +20,7 @@ export function OrderSummary({ cart = [], deliveryOptions = [] }) {
                                 src={cartItem.product.image} />
 
                             <CartItemDetails cartItem={cartItem} />
-                            <DeliveryOptions cartItem={cartItem} deliveryOption={deliveryOptions} />
+                            <DeliveryOptions cartItem={cartItem} deliveryOptions={deliveryOptions} loadCart={loadCart} />
 
                         </div>
                     </div>
