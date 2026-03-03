@@ -2,6 +2,9 @@ import dayjs from "dayjs";
 import { formatMoney } from "../../utils/money";
 
 export function OrderHeader({order}){
+
+    
+
     return(
          <div className="order-header">
                       <div className="order-header-left-section">

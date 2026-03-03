@@ -6,7 +6,7 @@ import { Header } from '../../components/Header';
 import { OrderGrid } from './OrdersGrid';
 
 
-export function OrdersPage({ cart , loadCart }) {
+export function OrdersPage({ cart , loadCart , search  }) {
     const [orders, setOrders] = useState([]);
 
     useEffect(() => {
@@ -26,7 +26,7 @@ export function OrdersPage({ cart , loadCart }) {
 
             <link rel="icon" type="image/svg+xml" href="/orders-favicon.png" />
 
-            <Header cart={cart} />
+            <Header cart={cart} search={search}  />
 
             <title>Orders</title>
 
