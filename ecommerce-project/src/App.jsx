@@ -5,8 +5,8 @@ import './App.css'
 import { Routes, Route } from 'react-router'
 import { CheckoutPage } from './pages/checkout/CheckoutPage'
 import { OrdersPage } from './pages/orders/OrdersPage'
-import { TrackingPage } from './pages/TrackingPage'
-import { Notfound } from './pages/Notfound'
+import { TrackingPage } from './pages/orders/TrackingPage'
+import { Notfound } from './pages/notfound/Notfound'
 
 function App() {
   const [cart, setCart] = useState([]);

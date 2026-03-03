@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { Header } from '../components/Header';
+import { Header } from '../../components/Header';
 import './TrackingPage.css';
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
