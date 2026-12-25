@@ -1,72 +1,137 @@
+/* ─── Google Fonts ─────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap');
+
+/* ─── Design Tokens ────────────────────────────────────── */
+:root {
+  --color-indigo:       #1F2A5C;
+  --color-indigo-dark:  #151D42;
+  --color-brass:        #B8862B;
+  --color-white:        #FFFFFF;
+  --color-mist:         #F4F5F7;
+  --color-ink:          #1A1C23;
+  --color-slate:        #5B606E;
+  --color-line:         #DADCE3;
+  --color-red:          #A8323E;
+  --color-green:        #1E6B4F;
+
+  --font-heading: 'Bricolage Grotesque', sans-serif;
+  --font-body:    'Source Sans 3', sans-serif;
+
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  32px;
+  --space-7:  48px;
+  --space-8:  64px;
+  --space-9:  96px;
+
+  --max-width:   1280px;
+  --radius:      6px;
+  --shadow-menu: 0 4px 16px rgba(0,0,0,0.10);
+
+  /* Header offset vars — updated per breakpoint */
+  --header-h: 148px;   /* desktop: 32+72+44 */
+}
+
+@media (max-width: 900px) { :root { --header-h: 104px; } } /* 60+44 */
+@media (max-width: 600px) { :root { --header-h: 100px; } } /* 56+44 */
+
+/* ─── Reset & Base ─────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
 body {
-  font-family: Roboto, Arial;
-  color: rgb(33, 33, 33);
-  /* The <body> element has a default margin of 8px
-     on all sides. This removes the default margins. */
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--color-ink);
+  background-color: var(--color-white);
   margin: 0;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Remove the default margins of <p> elements. */
-p {
+p { margin: 0; }
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+
+h1,h2,h3,h4,h5,h6 {
+  font-family: var(--font-heading);
+  color: var(--color-ink);
   margin: 0;
+  line-height: 1.2;
 }
 
+/* ─── Buttons ──────────────────────────────────────────── */
 button {
-  font-size: 14px;
+  font-family: var(--font-body);
+  font-size: 16px;
   cursor: pointer;
+  border: none;
+  border-radius: var(--radius);
+  transition: background-color 0.15s, opacity 0.15s;
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
 }
-
-select {
-  cursor: pointer;
-}
-
-input, select, button {
-  font-family: Roboto, Arial;
-}
+button:focus-visible { outline: 2px solid var(--color-brass); outline-offset: 2px; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
 
 .button-primary {
-  color: rgb(255, 255, 255);
-  background-color: rgb(25, 135, 84);
-  border: 1px solid transparent;
-  border-radius: 5px;
-  cursor: pointer;
-  box-shadow: 0 2px 5px rgba(220, 220, 220, 0.5);
+  background-color: var(--color-indigo);
+  color: var(--color-white);
+  font-weight: 600;
 }
-
-.button-primary:hover {
-  background-color: rgba(25, 135, 84, 0.75);
-  border: 1px solid transparent;
-}
-
-.button-primary:active {
-  background: rgba(25, 135, 84, 0.5);
-  border-color: transparent;
-  box-shadow: none;
-}
+.button-primary:hover:not(:disabled)  { background-color: var(--color-indigo-dark); }
+.button-primary:active:not(:disabled) { background-color: var(--color-indigo-dark); opacity: 0.9; }
 
 .button-secondary {
-  color: rgb(33, 33, 33);
-  background: white;
-  border: 1px solid rgb(200, 200, 200);
-  border-radius: 5px;
+  background-color: var(--color-white);
+  color: var(--color-indigo);
+  border: 1.5px solid var(--color-indigo);
+  font-weight: 600;
+}
+.button-secondary:hover:not(:disabled) { background-color: var(--color-mist); }
+
+/* ─── Inputs ───────────────────────────────────────────── */
+input, select, textarea {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--color-ink);
+  background-color: var(--color-white);
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius);
+  padding: 10px var(--space-3);
+  min-height: 44px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+select { cursor: pointer; }
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--color-indigo);
+  box-shadow: 0 0 0 3px rgba(31,42,92,0.12);
+}
+
+/* ─── Links ────────────────────────────────────────────── */
+.link-primary {
+  color: var(--color-indigo);
+  font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 2px 5px rgba(220, 220, 220, 0.2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
+.link-primary:hover { color: var(--color-indigo-dark); }
 
-.button-secondary:hover {
-  background-color: rgb(250, 250, 250);
-}
-
-.button-secondary:active {
-  background-color: rgb(240, 240, 240);
-  box-shadow: none;
-}
-
-/* These styles will limit text to 2 lines. Anything
-   beyond 2 lines will be replaced with "..."
-   You can find this code by using an A.I. tool or by
-   searching in Google.
-   https://css-tricks.com/almanac/properties/l/line-clamp/ */
+/* ─── Utilities ────────────────────────────────────────── */
 .limit-text-to-2-lines {
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -74,32 +139,36 @@ input, select, button {
   overflow: hidden;
 }
 
-.link-primary {
-  color: rgb(25, 135, 84);
-  cursor: pointer;
+.page-wrapper {
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-5);
+  padding-right: var(--space-5);
 }
 
-.link-primary:hover {
-  opacity: 0.75;
+/* ─── States ───────────────────────────────────────────── */
+.loading-message {
+  text-align: center;
+  padding: var(--space-8) var(--space-5);
+  font-size: 16px;
+  color: var(--color-slate);
+}
+.error-message {
+  text-align: center;
+  padding: var(--space-8) var(--space-5);
+  font-size: 16px;
+  color: var(--color-red);
 }
 
-.link-primary:active {
-  opacity: 0.5;
+/* ─── Skeleton ─────────────────────────────────────────── */
+@keyframes skeleton-pulse {
+  0%   { opacity: 1; }
+  50%  { opacity: 0.4; }
+  100% { opacity: 1; }
 }
-
-/* Styles for dropdown selectors. */
-select {
-  color: rgb(33, 33, 33);
-  background-color: rgb(255, 255, 255);
-  border: 1px solid rgb(200, 200, 200);
-  border-radius: 5px;
-  padding: 3px 5px;
-  font-size: 15px;
-  cursor: pointer;
-  box-shadow: 0 1px 3px rgba(200, 200, 200, 0.2);
-}
-
-select:focus,
-input:focus {
-  outline: 2px solid rgb(25, 135, 84);
+.skeleton {
+  background-color: var(--color-mist);
+  border-radius: var(--radius);
+  animation: skeleton-pulse 1.6s ease-in-out infinite;
 }

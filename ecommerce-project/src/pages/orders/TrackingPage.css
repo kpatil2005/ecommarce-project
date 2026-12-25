@@ -1,81 +1,75 @@
+/* ─── Tracking Page ────────────────────────────────────── */
 .tracking-page {
-  max-width: 850px;
-  margin-top: 90px;
-  margin-bottom: 100px;
-  padding-left: 30px;
-  padding-right: 30px;
-
-  /* margin-left: auto;
-     margin-right auto;
-     Is a trick for centering an element horizontally
-     without needing a container. */
+  max-width: 680px;
+  margin-top: var(--header-h);
+  margin-bottom: var(--space-9);
+  padding: var(--space-5) var(--space-4);
   margin-left: auto;
   margin-right: auto;
 }
+.tracking-loading { text-align: center; padding: var(--space-8); color: var(--color-slate); font-size: 15px; }
+.tracking-error   { text-align: center; padding: var(--space-6) var(--space-4) var(--space-4); color: var(--color-red); font-size: 15px; }
 
 .tracking-page .back-to-orders-link {
-  display: inline-block;
-  margin-bottom: 30px;
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  font-size: 13px; font-weight: 600; color: var(--color-indigo);
+  margin-bottom: var(--space-5);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.tracking-page .back-to-orders-link:hover { color: var(--color-indigo-dark); }
+
+.tracking-page .order-tracking {
+  background: var(--color-white);
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius);
+  padding: var(--space-5) var(--space-5);
 }
 
 .tracking-page .delivery-date {
-  font-size: 25px;
-  font-weight: 700;
-  margin-bottom: 10px;
+  font-family: var(--font-heading);
+  font-size: 20px; font-weight: 700; color: var(--color-ink);
+  margin-bottom: var(--space-3);
 }
+@media (max-width: 480px) { .tracking-page .delivery-date { font-size: 17px; } }
 
-.tracking-page .product-info {
-  margin-bottom: 3px;
-}
+.tracking-page .product-info { font-size: 15px; color: var(--color-slate); margin-bottom: var(--space-2); }
 
 .tracking-page .product-image {
-  max-width: 150px;
-  max-height: 150px;
-  margin-top: 25px;
-  margin-bottom: 50px;
+  max-width: 120px; max-height: 120px;
+  object-fit: contain;
+  background-color: var(--color-mist);
+  border-radius: var(--radius);
+  padding: var(--space-2);
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-6);
 }
 
 .tracking-page .progress-labels-container {
-  display: flex;
-  justify-content: space-between;
-  font-size: 20px;
-  font-weight: 500;
-  margin-bottom: 15px;
+  display: flex; justify-content: space-between;
+  font-size: 14px; font-weight: 600; color: var(--color-slate);
+  margin-bottom: var(--space-3);
 }
-
-.tracking-page .current-status {
-  color: rgb(25, 135, 84);
-}
-
-@media (max-width: 575px) {
-  .tracking-page .progress-labels-container {
-    font-size: 16px;
-  }
-}
-
-@media (max-width: 450px) {
-  .tracking-page .progress-labels-container {
-    flex-direction: column;
-    margin-bottom: 5px;
-  }
-
-  .tracking-page .progress-label {
-    margin-bottom: 3px;
-  }
+.tracking-page .current-status { color: var(--color-indigo); position: relative; }
+.tracking-page .current-status::after {
+  content: ''; display: block; height: 2px;
+  background-color: var(--color-brass);
+  border-radius: 2px; margin-top: 3px;
 }
 
 .tracking-page .progress-bar-container {
-  height: 25px;
-  width: 100%;
-
-  border: 1px solid rgb(200, 200, 200);
-  border-radius: 50px;
-  overflow: hidden;
+  height: 10px; width: 100%;
+  background-color: var(--color-mist);
+  border-radius: 999px; overflow: hidden;
+  border: 1px solid var(--color-line);
 }
-
 .tracking-page .progress-bar {
   height: 100%;
-  background-color: rgb(25, 135, 84);
-  border-radius: 50px;
-  width: 50%;
+  background-color: var(--color-indigo);
+  border-radius: 999px;
+  transition: width 0.6s ease;
+}
+
+@media (max-width: 400px) {
+  .tracking-page .order-tracking { padding: var(--space-4) var(--space-3); }
+  .tracking-page .progress-labels-container { font-size: 12px; }
 }

@@ -1,32 +1,20 @@
-import { DataTypes } from 'sequelize';
-import { sequelize } from './index.js';
+import mongoose from 'mongoose';
 
-export const Order = sequelize.define('Order', {
-  id: {
-    type: DataTypes.UUID,
-    defaultValue: DataTypes.UUIDV4,
-    primaryKey: true
+const orderProductSchema = new mongoose.Schema({
+  productId: { type: String, required: true },
+  quantity: { type: Number, required: true },
+  estimatedDeliveryTimeMs: { type: Number, required: true }
+}, { _id: false });
+
+const orderSchema = new mongoose.Schema({
+  userId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User',
+    required: true
   },
-  orderTimeMs: {
-    type: DataTypes.BIGINT,
-    allowNull: false
-  },
-  totalCostCents: {
-    type: DataTypes.INTEGER,
-    allowNull: false
-  },
-  products: {
-    type: DataTypes.JSON,
-    allowNull: false
-  },
-  createdAt: {
-    type: DataTypes.DATE(3)
-  },
-  updatedAt: {
-    type: DataTypes.DATE(3)
-  },
-}, {
-  defaultScope: {
-    order: [['createdAt', 'ASC']]
-  }
-});
+  orderTimeMs: { type: Number, required: true },
+  totalCostCents: { type: Number, required: true },
+  products: { type: [orderProductSchema], required: true }
+}, { timestamps: true });
+
+export const Order = mongoose.model('Order', orderSchema);

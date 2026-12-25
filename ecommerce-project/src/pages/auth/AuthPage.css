@@ -1,0 +1,178 @@
+/* ─── Auth Pages ───────────────────────────────────────── */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-mist);
+  padding: var(--space-5);
+}
+
+.auth-card {
+  background: var(--color-white);
+  padding: var(--space-7) var(--space-6);
+  border-radius: var(--radius);
+  border: 1.5px solid var(--color-line);
+  width: 100%;
+  max-width: 420px;
+}
+
+/* Brand heading */
+.auth-brand {
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--color-indigo);
+  margin-bottom: var(--space-2);
+  letter-spacing: 0.3px;
+}
+
+.auth-title {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-align: center;
+  margin-bottom: var(--space-5);
+}
+
+/* Form */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.form-group label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.form-group input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius);
+  font-size: 16px;
+  color: var(--color-ink);
+  background: var(--color-white);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.form-group input:focus {
+  border-color: var(--color-indigo);
+  box-shadow: 0 0 0 3px rgba(31, 42, 92, 0.12);
+  outline: none;
+}
+
+/* Submit button */
+.auth-submit-btn {
+  min-height: 52px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  border-radius: var(--radius);
+  margin-top: var(--space-2);
+}
+
+/* Error message */
+.auth-error {
+  background-color: #fdf2f3;
+  border: 1.5px solid var(--color-red);
+  color: var(--color-red);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+}
+
+/* Divider */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-slate);
+  font-size: 13px;
+  margin: var(--space-4) 0;
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-line);
+}
+
+/* Switch link */
+.auth-switch {
+  text-align: center;
+  margin-top: var(--space-5);
+  font-size: 15px;
+  color: var(--color-slate);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-line);
+}
+.auth-switch a {
+  color: var(--color-indigo);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.auth-switch a:hover {
+  color: var(--color-indigo-dark);
+}
+
+/* Google button */
+.google-btn {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-white);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+  margin-bottom: var(--space-2);
+}
+.google-btn:hover {
+  background-color: var(--color-mist);
+  border-color: var(--color-slate);
+}
+.google-btn:focus-visible {
+  outline: 2px solid var(--color-indigo);
+  outline-offset: 2px;
+}
+
+.google-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* Shown when user was redirected (e.g. tried to add to cart) */
+.auth-redirect-notice {
+  background: #f0f4ff;
+  border: 1.5px solid #c5d0f0;
+  color: var(--color-indigo);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: var(--space-3);
+}

@@ -1,220 +1,130 @@
+/* ─── Orders Page ──────────────────────────────────────── */
 .orders-page {
-  max-width: 850px;
-  margin-top: 90px;
-  margin-bottom: 100px;
-  padding-left: 20px;
-  padding-right: 20px;
-
-  /* margin-left: auto;
-     margin-right auto;
-     Is a trick for centering an element horizontally
-     without needing a container. */
+  max-width: 900px;
+  margin-top: var(--header-h);
+  margin-bottom: var(--space-9);
+  padding: var(--space-5) var(--space-4);
   margin-left: auto;
   margin-right: auto;
 }
 
 .orders-page .page-title {
+  font-family: var(--font-heading);
+  font-size: 24px;
   font-weight: 700;
-  font-size: 26px;
-  margin-bottom: 25px;
+  color: var(--color-ink);
+  margin-bottom: var(--space-5);
 }
 
-.orders-page .orders-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  row-gap: 50px;
+/* States */
+.orders-loading { padding: var(--space-5) 0; }
+
+.orders-error {
+  display: flex; flex-direction: column; align-items: center;
+  gap: var(--space-4); padding: var(--space-7) var(--space-4);
+  font-size: 15px; color: var(--color-red); text-align: center;
+}
+.orders-retry-btn { min-height: 44px; font-size: 14px; }
+
+.orders-empty {
+  display: flex; flex-direction: column; align-items: center;
+  gap: var(--space-3); padding: var(--space-8) var(--space-4);
+  text-align: center;
+}
+.orders-empty-icon { font-size: 48px; }
+.orders-empty h2 { font-family: var(--font-heading); font-size: 20px; color: var(--color-ink); }
+.orders-empty p  { font-size: 15px; color: var(--color-slate); }
+.orders-shop-btn {
+  min-height: 46px; font-size: 14px; font-weight: 700;
+  padding: 0 var(--space-6); text-decoration: none; margin-top: var(--space-3);
 }
 
+/* Skeleton */
+.orders-skeleton { display: flex; flex-direction: column; gap: var(--space-4); }
+.order-skeleton-card { border: 1.5px solid var(--color-line); border-radius: var(--radius); overflow: hidden; }
+.order-sk-header { height: 56px; border-radius: 0; }
+.order-sk-body { padding: var(--space-4); display: flex; gap: var(--space-4); }
+.order-sk-img  { width: 90px; height: 90px; flex-shrink: 0; }
+.order-sk-lines { flex: 1; display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-2); }
+.order-sk-line  { height: 16px; width: 100%; }
+.order-sk-short { width: 55%; }
+
+/* Orders list */
+.orders-page .orders-grid { display: flex; flex-direction: column; gap: var(--space-5); }
+
+/* Order card */
+.orders-page .order-container {
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* Order header */
 .orders-page .order-header {
-  background-color: rgb(255, 255, 255);
-  border: 1px solid rgb(222, 222, 222);
-
+  background-color: var(--color-mist);
+  border-bottom: 1.5px solid var(--color-line);
   display: flex;
   align-items: center;
   justify-content: space-between;
-
-  padding: 20px 25px;
-  border-top-left-radius: 5px;
-  border-top-right-radius: 5px;
+  padding: var(--space-3) var(--space-4);
 }
-
-.orders-page .order-header-left-section {
-  display: flex;
-  flex-shrink: 0;
-}
-
+.orders-page .order-header-left-section { display: flex; gap: var(--space-5); flex-shrink: 0; }
 .orders-page .order-header-label {
-  font-weight: 700;
+  font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.6px;
+  color: var(--color-slate); margin-bottom: 2px;
+}
+.orders-page .order-date > div:last-child,
+.orders-page .order-total > div:last-child { font-size: 14px; font-weight: 700; color: var(--color-ink); }
+.orders-page .order-header-right-section { text-align: right; flex-shrink: 1; min-width: 0; }
+.orders-page .order-header-right-section > div:last-child { font-size: 12px; color: var(--color-slate); word-break: break-all; }
+
+@media (max-width: 540px) {
+  .orders-page .order-header { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+  .orders-page .order-header-right-section { text-align: left; }
+  .orders-page .order-header-left-section { gap: var(--space-4); }
 }
 
-.orders-page .order-date,
-.orders-page .order-total {
-  margin-right: 45px;
-}
-
-.orders-page .order-header-right-section {
-  flex-shrink: 1;
-}
-
-@media (max-width: 575px) {
-  .orders-page .order-header {
-    flex-direction: column;
-    align-items: start;
-    line-height: 23px;
-    padding: 15px;
-  }
-
-  .orders-page .order-header-left-section {
-    flex-direction: column;
-  }
-
-  .orders-page .order-header-label {
-    margin-right: 5px;
-  }
-
-  .orders-page .order-date,
-  .orders-page .order-total {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    margin-right: 0;
-  }
-
-  .orders-page .order-header-right-section {
-    display: grid;
-    grid-template-columns: auto 1fr;
-  }
-}
-
+/* Order details grid */
 .orders-page .order-details-grid {
-  padding: 40px 25px;
-  border: 1px solid rgb(222, 222, 222);
-  border-top: none;
-  border-bottom-left-radius: 5px;
-  border-bottom-right-radius: 5px;
-
+  padding: var(--space-4) var(--space-4);
   display: grid;
-  grid-template-columns: 110px 1fr 220px;
-  column-gap: 35px;
-  row-gap: 60px;
+  grid-template-columns: 90px 1fr 180px;
+  column-gap: var(--space-4);
+  row-gap: var(--space-5);
   align-items: center;
 }
-
-@media (max-width: 800px) {
-  .orders-page .order-details-grid {
-    grid-template-columns: 110px 1fr;
-    row-gap: 0;
-    padding-bottom: 8px;
-  }
+@media (max-width: 700px) {
+  .orders-page .order-details-grid { grid-template-columns: 80px 1fr; row-gap: 0; }
+  .orders-page .product-actions { grid-column: 2; margin-bottom: var(--space-5); }
+}
+@media (max-width: 420px) {
+  .orders-page .order-details-grid { grid-template-columns: 1fr; }
+  .orders-page .product-image-container { max-width: 120px; }
+  .orders-page .product-actions { grid-column: auto; margin-bottom: var(--space-6); }
 }
 
-@media (max-width: 450px) {
-  .orders-page .order-details-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
+/* Product image */
 .orders-page .product-image-container {
-  text-align: center;
+  background-color: var(--color-mist);
+  border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
 }
+.orders-page .product-image-container img { max-width: 80px; max-height: 80px; object-fit: contain; }
 
-.orders-page .product-image-container img {
-  max-width: 110px;
-  max-height: 110px;
-}
+/* Product details */
+.orders-page .product-name    { font-weight: 700; font-size: 14px; color: var(--color-ink); margin-bottom: var(--space-2); }
+.orders-page .product-delivery-date { font-size: 13px; color: var(--color-green); font-weight: 600; margin-bottom: var(--space-2); }
+.orders-page .product-quantity { font-size: 13px; color: var(--color-slate); margin-bottom: var(--space-3); }
 
-.orders-page .product-name {
-  font-weight: 700;
-  margin-bottom: 5px;
-}
+/* Buttons */
+.orders-page .buy-again-button  { font-size: 13px; min-height: 40px; padding: 0 var(--space-3); gap: var(--space-2); }
+.orders-page .buy-again-icon    { width: 16px; }
+.orders-page .track-package-button { width: 100%; font-size: 13px; min-height: 40px; }
 
-.orders-page .product-delivery-date {
-  margin-bottom: 3px;
-}
-
-.orders-page .product-quantity {
-  margin-bottom: 8px;
-}
-
-.orders-page .buy-again-button {
-  font-size: 14px;
-  width: 140px;
-  height: 36px;
-  border-radius: 5px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.orders-page .buy-again-icon {
-  width: 20px;
-  margin-right: 10px;
-}
-
-.orders-page .product-actions {
-  align-self: start;
-}
-
-.orders-page .track-package-button {
-  width: 100%;
-  font-size: 14px;
-  padding: 8px;
-}
-
-@media (max-width: 800px) {
-  .orders-page .buy-again-button {
-    margin-bottom: 10px;
-  }
-
-  .orders-page .product-actions {
-    /* grid-column: 2 means this element will be placed
-       in column 2 in the grid. (Normally, the column that
-       an element is placed in is determined by the order
-       of the elements in the HTML. grid-column overrides
-       this default ordering). */
-    grid-column: 2;
-    margin-bottom: 30px;
-  }
-
-  .orders-page .track-package-button {
-    width: 140px;
-  }
-}
-
-@media (max-width: 450px) {
-  .orders-page .product-image-container {
-    text-align: center;
-    margin-bottom: 25px;
-  }
-
-  .orders-page .product-image-container img {
-    max-width: 150px;
-    max-height: 150px;
-  }
-
-  .orders-page .product-name {
-    margin-bottom: 10px;
-  }
-
-  .orders-page .product-quantity {
-    margin-bottom: 15px;
-  }
-
-  .orders-page .buy-again-button {
-    width: 100%;
-    margin-bottom: 15px;
-  }
-
-  .orders-page .product-actions {
-    /* grid-column: auto; undos grid-column: 2; from above.
-      This element will now be placed in its normal column
-      in the grid. */
-    grid-column: auto;
-    margin-bottom: 70px;
-  }
-
-  .orders-page .track-package-button {
-    width: 100%;
-    padding: 12px;
-  }
+@media (max-width: 700px) {
+  .orders-page .buy-again-button  { margin-bottom: var(--space-2); }
+  .orders-page .track-package-button { width: auto; min-width: 130px; }
 }

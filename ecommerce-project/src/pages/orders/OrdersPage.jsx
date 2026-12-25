@@ -1,79 +1,84 @@
 import './OrdersPage.css';
-import axios from 'axios';
-import { useEffect, useState, Fragment } from 'react';
+import axios from '../../utils/api';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router';
 import { Header } from '../../components/Header';
-
+import { Footer } from '../../components/Footer';
 import { OrderGrid } from './OrdersGrid';
 
+export function OrdersPage({ cart, loadCart }) {
+  const [orders, setOrders] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
-export function OrdersPage({ cart , loadCart , search  }) {
-    const [orders, setOrders] = useState([]);
+  useEffect(() => {
+    const fetchOrders = async () => {
+      setLoading(true);
+      setError('');
+      try {
+        const response = await axios.get('/api/orders?expand=products');
+        setOrders(response.data);
+      } catch (err) {
+        setError('Failed to load orders. Please refresh the page.');
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchOrders();
+  }, []);
 
-    useEffect(() => {
-       const  fatchOrderData = async()=>{
-        const response = await axios.get('/api/orders?expand=products')           
-                setOrders(response.data);  
-       }
-         fatchOrderData();       
-    }, []);
+  return (
+    <>
+      <title>IndoBazar — Your Orders</title>
+      <link rel="icon" type="image/png" href="/orders-favicon.png" />
+      <Header cart={cart} />
 
+      <div className="orders-page">
+        <h1 className="page-title">Your Orders</h1>
 
-
-    return (
-        <>
-
-
-
-            <link rel="icon" type="image/svg+xml" href="/orders-favicon.png" />
-
-            <Header cart={cart} search={search}  />
-
-            <title>Orders</title>
-
-            <div className="header">
-                <div className="left-section">
-                    <a href="/" className="header-link">
-                        <img className="logo"
-                            src="images/logo-white.png" />
-                        <img className="mobile-logo"
-                            src="images/mobile-logo-white.png" />
-                    </a>
+        {loading && (
+          <div className="orders-loading">
+            <div className="orders-skeleton">
+              {[1,2].map(i => (
+                <div key={i} className="order-skeleton-card">
+                  <div className="skeleton order-sk-header" />
+                  <div className="order-sk-body">
+                    <div className="skeleton order-sk-img" />
+                    <div className="order-sk-lines">
+                      <div className="skeleton order-sk-line" />
+                      <div className="skeleton order-sk-line order-sk-short" />
+                    </div>
+                  </div>
                 </div>
-
-
-
-
-                <div className="middle-section">
-                    <input className="search-bar" type="text" placeholder="Search" />
-
-                    <button className="search-button">
-                        <img className="search-icon" src="images/icons/search-icon.png" />
-                    </button>
-                </div>
-
-
-
-
-                <div className="right-section">
-                    <a className="orders-link header-link" href="/orders">
-
-                        <span className="orders-text">Orders</span>
-                    </a>
-
-                    <a className="cart-link header-link" href="/checkout">
-                        <img className="cart-icon" src="images/icons/cart-icon.png" />
-                        <div className="cart-quantity">3</div>
-                        <div className="cart-text">Cart</div>
-                    </a>
-                </div>
+              ))}
             </div>
+          </div>
+        )}
 
-            <div className="orders-page">
-                <div className="page-title">Your Orders</div>
+        {error && (
+          <div className="orders-error">
+            <div>😕 {error}</div>
+            <button className="orders-retry-btn button-primary" onClick={() => window.location.reload()}>
+              Try again
+            </button>
+          </div>
+        )}
 
-                <OrderGrid orders={orders} loadCart={loadCart}/>
-            </div>
+        {!loading && !error && orders.length === 0 && (
+          <div className="orders-empty">
+            <div className="orders-empty-icon">📦</div>
+            <h2>No orders yet</h2>
+            <p>Looks like you haven't placed any orders. Start shopping!</p>
+            <Link to="/" className="orders-shop-btn button-primary">Browse products</Link>
+          </div>
+        )}
 
-        </>
-    );
+        {!loading && !error && orders.length > 0 && (
+          <OrderGrid orders={orders} loadCart={loadCart} />
+        )}
+      </div>
+
+      <Footer />
+    </>
+  );
 }

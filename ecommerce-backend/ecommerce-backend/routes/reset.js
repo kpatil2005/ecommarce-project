@@ -1,5 +1,4 @@
 import express from 'express';
-import { sequelize } from '../models/index.js';
 import { Product } from '../models/Product.js';
 import { DeliveryOption } from '../models/DeliveryOption.js';
 import { CartItem } from '../models/CartItem.js';
@@ -8,44 +7,59 @@ import { defaultProducts } from '../defaultData/defaultProducts.js';
 import { defaultDeliveryOptions } from '../defaultData/defaultDeliveryOptions.js';
 import { defaultCart } from '../defaultData/defaultCart.js';
 import { defaultOrders } from '../defaultData/defaultOrders.js';
+import { requireAuth } from '../middleware/auth.js';
 
 const router = express.Router();
 
+router.use(requireAuth);
+
+// POST /api/reset  — resets products and delivery options, clears user cart and orders
 router.post('/', async (req, res) => {
-  await sequelize.sync({ force: true });
+  try {
+    // Reset shared collections
+    await Product.deleteMany({});
+    await DeliveryOption.deleteMany({});
 
-  const timestamp = Date.now();
+    // Reset only this user's data
+    await CartItem.deleteMany({ userId: req.userId });
+    await Order.deleteMany({ userId: req.userId });
 
-  const productsWithTimestamps = defaultProducts.map((product, index) => ({
-    ...product,
-    createdAt: new Date(timestamp + index),
-    updatedAt: new Date(timestamp + index)
-  }));
+    const timestamp = Date.now();
 
-  const deliveryOptionsWithTimestamps = defaultDeliveryOptions.map((option, index) => ({
-    ...option,
-    createdAt: new Date(timestamp + index),
-    updatedAt: new Date(timestamp + index)
-  }));
+    await Product.insertMany(defaultProducts.map((p, i) => ({
+      ...p,
+      _id: p.id,
+      createdAt: new Date(timestamp + i),
+      updatedAt: new Date(timestamp + i)
+    })));
 
-  const cartItemsWithTimestamps = defaultCart.map((item, index) => ({
-    ...item,
-    createdAt: new Date(timestamp + index),
-    updatedAt: new Date(timestamp + index)
-  }));
+    await DeliveryOption.insertMany(defaultDeliveryOptions.map((d, i) => ({
+      ...d,
+      _id: d.id,
+      createdAt: new Date(timestamp + i),
+      updatedAt: new Date(timestamp + i)
+    })));
 
-  const ordersWithTimestamps = defaultOrders.map((order, index) => ({
-    ...order,
-    createdAt: new Date(timestamp + index),
-    updatedAt: new Date(timestamp + index)
-  }));
+    await CartItem.insertMany(defaultCart.map((c, i) => ({
+      ...c,
+      userId: req.userId,
+      createdAt: new Date(timestamp + i),
+      updatedAt: new Date(timestamp + i)
+    })));
 
-  await Product.bulkCreate(productsWithTimestamps);
-  await DeliveryOption.bulkCreate(deliveryOptionsWithTimestamps);
-  await CartItem.bulkCreate(cartItemsWithTimestamps);
-  await Order.bulkCreate(ordersWithTimestamps);
+    await Order.insertMany(defaultOrders.map((o, i) => ({
+      ...o,
+      _id: o.id,
+      userId: req.userId,
+      createdAt: new Date(timestamp + i),
+      updatedAt: new Date(timestamp + i)
+    })));
 
-  res.status(204).send();
+    res.status(204).send();
+  } catch (err) {
+    console.error('Reset error:', err);
+    res.status(500).json({ error: 'Failed to reset data.' });
+  }
 });
 
 export default router;

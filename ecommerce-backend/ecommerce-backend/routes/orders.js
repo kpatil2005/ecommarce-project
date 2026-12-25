@@ -3,97 +3,112 @@ import { Order } from '../models/Order.js';
 import { Product } from '../models/Product.js';
 import { DeliveryOption } from '../models/DeliveryOption.js';
 import { CartItem } from '../models/CartItem.js';
+import { requireAuth } from '../middleware/auth.js';
 
 const router = express.Router();
 
-router.get('/', async (req, res) => {
-  const expand = req.query.expand;
-  let orders = await Order.unscoped().findAll({ order: [['orderTimeMs', 'DESC']] }); // Sort by most recent
+// All order routes require authentication
+router.use(requireAuth);
 
-  if (expand === 'products') {
-    orders = await Promise.all(orders.map(async (order) => {
-      const products = await Promise.all(order.products.map(async (product) => {
-        const productDetails = await Product.findByPk(product.productId);
+// GET /api/orders?expand=products
+router.get('/', async (req, res) => {
+  try {
+    const expand = req.query.expand;
+    const orders = await Order.find({ userId: req.userId }).sort({ orderTimeMs: -1 });
+
+    if (expand === 'products') {
+      const expanded = await Promise.all(orders.map(async (order) => {
+        const products = await Promise.all(order.products.map(async (op) => {
+          const product = await Product.findById(op.productId);
+          return {
+            ...op,
+            product: product ? { ...product.toObject(), id: product._id } : null
+          };
+        }));
+        return { ...order.toObject(), id: order._id, products };
+      }));
+      return res.json(expanded);
+    }
+
+    res.json(orders.map(o => ({ ...o.toObject(), id: o._id })));
+  } catch (err) {
+    console.error('Get orders error:', err);
+    res.status(500).json({ error: 'Failed to load orders.' });
+  }
+});
+
+// POST /api/orders  — place order from current cart
+router.post('/', async (req, res) => {
+  try {
+    const cartItems = await CartItem.find({ userId: req.userId });
+
+    if (cartItems.length === 0) {
+      return res.status(400).json({ error: 'Your cart is empty.' });
+    }
+
+    let totalCostCents = 0;
+    const products = await Promise.all(cartItems.map(async (item) => {
+      const product = await Product.findById(item.productId);
+      if (!product) throw new Error(`Product not found: ${item.productId}`);
+
+      const deliveryOption = await DeliveryOption.findById(item.deliveryOptionId);
+      if (!deliveryOption) throw new Error(`Invalid delivery option: ${item.deliveryOptionId}`);
+
+      totalCostCents += product.priceCents * item.quantity + deliveryOption.priceCents;
+
+      return {
+        productId: item.productId,
+        quantity: item.quantity,
+        estimatedDeliveryTimeMs: Date.now() + deliveryOption.deliveryDays * 24 * 60 * 60 * 1000
+      };
+    }));
+
+    totalCostCents = Math.round(totalCostCents * 1.18); // GST 18%
+
+    const order = await Order.create({
+      userId: req.userId,
+      orderTimeMs: Date.now(),
+      totalCostCents,
+      products
+    });
+
+    // Clear cart after order placed
+    await CartItem.deleteMany({ userId: req.userId });
+
+    res.status(201).json({ ...order.toObject(), id: order._id });
+  } catch (err) {
+    console.error('Place order error:', err);
+    res.status(500).json({ error: 'Failed to place order. Please try again.' });
+  }
+});
+
+// GET /api/orders/:orderId?expand=products
+router.get('/:orderId', async (req, res) => {
+  try {
+    const { orderId } = req.params;
+    const expand = req.query.expand;
+
+    const order = await Order.findOne({ _id: orderId, userId: req.userId });
+    if (!order) {
+      return res.status(404).json({ error: 'Order not found.' });
+    }
+
+    if (expand === 'products') {
+      const products = await Promise.all(order.products.map(async (op) => {
+        const product = await Product.findById(op.productId);
         return {
-          ...product,
-          product: productDetails
+          ...op,
+          product: product ? { ...product.toObject(), id: product._id } : null
         };
       }));
-      return {
-        ...order.toJSON(),
-        products
-      };
-    }));
-  }
-
-  res.json(orders);
-});
-
-router.post('/', async (req, res) => {
-  const cartItems = await CartItem.findAll();
-
-  if (cartItems.length === 0) {
-    return res.status(400).json({ error: 'Cart is empty' });
-  }
-
-  let totalCostCents = 0;
-  const products = await Promise.all(cartItems.map(async (item) => {
-    const product = await Product.findByPk(item.productId);
-    if (!product) {
-      throw new Error(`Product not found: ${item.productId}`);
+      return res.json({ ...order.toObject(), id: order._id, products });
     }
-    const deliveryOption = await DeliveryOption.findByPk(item.deliveryOptionId);
-    if (!deliveryOption) {
-      throw new Error(`Invalid delivery option: ${item.deliveryOptionId}`);
-    }
-    const productCost = product.priceCents * item.quantity;
-    const shippingCost = deliveryOption.priceCents;
-    totalCostCents += productCost + shippingCost;
-    const estimatedDeliveryTimeMs = Date.now() + deliveryOption.deliveryDays * 24 * 60 * 60 * 1000;
-    return {
-      productId: item.productId,
-      quantity: item.quantity,
-      estimatedDeliveryTimeMs
-    };
-  }));
 
-  totalCostCents = Math.round(totalCostCents * 1.1);
-
-  const order = await Order.create({
-    orderTimeMs: Date.now(),
-    totalCostCents,
-    products
-  });
-
-  await CartItem.destroy({ where: {} });
-
-  res.status(201).json(order);
-});
-
-router.get('/:orderId', async (req, res) => {
-  const { orderId } = req.params;
-  const expand = req.query.expand;
-
-  let order = await Order.findByPk(orderId);
-  if (!order) {
-    return res.status(404).json({ error: 'Order not found' });
+    res.json({ ...order.toObject(), id: order._id });
+  } catch (err) {
+    console.error('Get order error:', err);
+    res.status(500).json({ error: 'Failed to load order.' });
   }
-
-  if (expand === 'products') {
-    const products = await Promise.all(order.products.map(async (product) => {
-      const productDetails = await Product.findByPk(product.productId);
-      return {
-        ...product,
-        product: productDetails
-      };
-    }));
-    order = {
-      ...order.toJSON(),
-      products
-    };
-  }
-
-  res.json(order);
 });
 
 export default router;
